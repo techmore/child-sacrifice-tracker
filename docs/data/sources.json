@@ -185,6 +185,11 @@
     "url": "https://www.guttmacher.org/report/pregnancies-births-abortions-in-united-states-1973-2020"
   },
   {
+    "id": "guttmacher-apc-2020",
+    "title": "Guttmacher Institute, Abortion Incidence and Service Availability in the United States, 2020, Tables 3, 4 and A1",
+    "url": "https://doi.org/10.1363/psrh.12215"
+  },
+  {
     "id": "fl-abortion-counties-2025",
     "title": "Florida AHCA, 2025 Induced Terminations by County",
     "url": "https://ahca.myflorida.com/file/hqa/TotalsByCounty2025.pdf"

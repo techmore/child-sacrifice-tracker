@@ -1,0 +1,422 @@
+{
+ "national": {
+  "clinics": 807,
+  "countiesWithoutClinicPct": 89,
+  "facilities": 1603,
+  "women15to44": 64531791,
+  "womenInCountiesWithoutClinicPct": 38,
+  "womenPerFacility": 40257
+ },
+ "source": "guttmacher-apc-2020",
+ "states": {
+  "AK": {
+   "clinics": 4,
+   "countiesWithoutClinicPct": 87,
+   "facilities": 5,
+   "women15to44": 143478,
+   "womenInCountiesWithoutClinicPct": 33,
+   "womenPerFacility": 28696
+  },
+  "AL": {
+   "clinics": 5,
+   "countiesWithoutClinicPct": 93,
+   "facilities": 5,
+   "women15to44": 953684,
+   "womenInCountiesWithoutClinicPct": 59,
+   "womenPerFacility": 190737
+  },
+  "AR": {
+   "clinics": 2,
+   "countiesWithoutClinicPct": 99,
+   "facilities": 2,
+   "women15to44": 578205,
+   "womenInCountiesWithoutClinicPct": 86,
+   "womenPerFacility": 289102
+  },
+  "AZ": {
+   "clinics": 8,
+   "countiesWithoutClinicPct": 80,
+   "facilities": 16,
+   "women15to44": 1424742,
+   "womenInCountiesWithoutClinicPct": 18,
+   "womenPerFacility": 89046
+  },
+  "CA": {
+   "clinics": 173,
+   "countiesWithoutClinicPct": 38,
+   "facilities": 418,
+   "women15to44": 8021053,
+   "womenInCountiesWithoutClinicPct": 3,
+   "womenPerFacility": 19189
+  },
+  "CO": {
+   "clinics": 23,
+   "countiesWithoutClinicPct": 77,
+   "facilities": 35,
+   "women15to44": 1194949,
+   "womenInCountiesWithoutClinicPct": 26,
+   "womenPerFacility": 34141
+  },
+  "CT": {
+   "clinics": 20,
+   "countiesWithoutClinicPct": 0,
+   "facilities": 78,
+   "women15to44": 670175,
+   "womenInCountiesWithoutClinicPct": 0,
+   "womenPerFacility": 8592
+  },
+  "DC": {
+   "clinics": 5,
+   "countiesWithoutClinicPct": 0,
+   "facilities": 8,
+   "women15to44": 191954,
+   "womenInCountiesWithoutClinicPct": 0,
+   "womenPerFacility": 23994
+  },
+  "DE": {
+   "clinics": 3,
+   "countiesWithoutClinicPct": 33,
+   "facilities": 5,
+   "women15to44": 181646,
+   "womenInCountiesWithoutClinicPct": 19,
+   "womenPerFacility": 36329
+  },
+  "FL": {
+   "clinics": 58,
+   "countiesWithoutClinicPct": 75,
+   "facilities": 76,
+   "women15to44": 3927128,
+   "womenInCountiesWithoutClinicPct": 25,
+   "womenPerFacility": 51673
+  },
+  "GA": {
+   "clinics": 14,
+   "countiesWithoutClinicPct": 95,
+   "facilities": 24,
+   "women15to44": 2196988,
+   "womenInCountiesWithoutClinicPct": 55,
+   "womenPerFacility": 91541
+  },
+  "HI": {
+   "clinics": 4,
+   "countiesWithoutClinicPct": 40,
+   "facilities": 25,
+   "women15to44": 257851,
+   "womenInCountiesWithoutClinicPct": 5,
+   "womenPerFacility": 10314
+  },
+  "IA": {
+   "clinics": 6,
+   "countiesWithoutClinicPct": 95,
+   "facilities": 7,
+   "women15to44": 594915,
+   "womenInCountiesWithoutClinicPct": 65,
+   "womenPerFacility": 84988
+  },
+  "ID": {
+   "clinics": 3,
+   "countiesWithoutClinicPct": 95,
+   "facilities": 5,
+   "women15to44": 355000,
+   "womenInCountiesWithoutClinicPct": 67,
+   "womenPerFacility": 71000
+  },
+  "IL": {
+   "clinics": 30,
+   "countiesWithoutClinicPct": 89,
+   "facilities": 45,
+   "women15to44": 2470760,
+   "womenInCountiesWithoutClinicPct": 32,
+   "womenPerFacility": 54906
+  },
+  "IN": {
+   "clinics": 7,
+   "countiesWithoutClinicPct": 95,
+   "facilities": 12,
+   "women15to44": 1318293,
+   "womenInCountiesWithoutClinicPct": 66,
+   "womenPerFacility": 109858
+  },
+  "KS": {
+   "clinics": 4,
+   "countiesWithoutClinicPct": 98,
+   "facilities": 4,
+   "women15to44": 564384,
+   "womenInCountiesWithoutClinicPct": 60,
+   "womenPerFacility": 141096
+  },
+  "KY": {
+   "clinics": 2,
+   "countiesWithoutClinicPct": 99,
+   "facilities": 6,
+   "women15to44": 849254,
+   "womenInCountiesWithoutClinicPct": 82,
+   "womenPerFacility": 141542
+  },
+  "LA": {
+   "clinics": 3,
+   "countiesWithoutClinicPct": 95,
+   "facilities": 3,
+   "women15to44": 923810,
+   "womenInCountiesWithoutClinicPct": 75,
+   "womenPerFacility": 307937
+  },
+  "MA": {
+   "clinics": 17,
+   "countiesWithoutClinicPct": 50,
+   "facilities": 44,
+   "women15to44": 1396800,
+   "womenInCountiesWithoutClinicPct": 14,
+   "womenPerFacility": 31745
+  },
+  "MD": {
+   "clinics": 23,
+   "countiesWithoutClinicPct": 63,
+   "facilities": 38,
+   "women15to44": 1188353,
+   "womenInCountiesWithoutClinicPct": 23,
+   "womenPerFacility": 31272
+  },
+  "ME": {
+   "clinics": 17,
+   "countiesWithoutClinicPct": 13,
+   "facilities": 24,
+   "women15to44": 234653,
+   "womenInCountiesWithoutClinicPct": 16,
+   "womenPerFacility": 9777
+  },
+  "MI": {
+   "clinics": 24,
+   "countiesWithoutClinicPct": 86,
+   "facilities": 33,
+   "women15to44": 1872671,
+   "womenInCountiesWithoutClinicPct": 34,
+   "womenPerFacility": 56748
+  },
+  "MN": {
+   "clinics": 10,
+   "countiesWithoutClinicPct": 95,
+   "facilities": 14,
+   "women15to44": 1092632,
+   "womenInCountiesWithoutClinicPct": 58,
+   "womenPerFacility": 78045
+  },
+  "MO": {
+   "clinics": 1,
+   "countiesWithoutClinicPct": 99,
+   "facilities": 2,
+   "women15to44": 1182828,
+   "womenInCountiesWithoutClinicPct": 94,
+   "womenPerFacility": 591414
+  },
+  "MS": {
+   "clinics": 1,
+   "countiesWithoutClinicPct": 99,
+   "facilities": 3,
+   "women15to44": 581818,
+   "womenInCountiesWithoutClinicPct": 92,
+   "womenPerFacility": 193939
+  },
+  "MT": {
+   "clinics": 6,
+   "countiesWithoutClinicPct": 91,
+   "facilities": 6,
+   "women15to44": 198684,
+   "womenInCountiesWithoutClinicPct": 47,
+   "womenPerFacility": 33114
+  },
+  "NC": {
+   "clinics": 16,
+   "countiesWithoutClinicPct": 91,
+   "facilities": 23,
+   "women15to44": 2079231,
+   "womenInCountiesWithoutClinicPct": 53,
+   "womenPerFacility": 90401
+  },
+  "ND": {
+   "clinics": 1,
+   "countiesWithoutClinicPct": 98,
+   "facilities": 2,
+   "women15to44": 150000,
+   "womenInCountiesWithoutClinicPct": 72,
+   "womenPerFacility": 75000
+  },
+  "NE": {
+   "clinics": 3,
+   "countiesWithoutClinicPct": 97,
+   "facilities": 6,
+   "women15to44": 374074,
+   "womenInCountiesWithoutClinicPct": 39,
+   "womenPerFacility": 62346
+  },
+  "NH": {
+   "clinics": 4,
+   "countiesWithoutClinicPct": 60,
+   "facilities": 12,
+   "women15to44": 247126,
+   "womenInCountiesWithoutClinicPct": 30,
+   "womenPerFacility": 20594
+  },
+  "NJ": {
+   "clinics": 37,
+   "countiesWithoutClinicPct": 29,
+   "facilities": 75,
+   "women15to44": 1674394,
+   "womenInCountiesWithoutClinicPct": 21,
+   "womenPerFacility": 22325
+  },
+  "NM": {
+   "clinics": 6,
+   "countiesWithoutClinicPct": 91,
+   "facilities": 8,
+   "women15to44": 398990,
+   "womenInCountiesWithoutClinicPct": 48,
+   "womenPerFacility": 49874
+  },
+  "NV": {
+   "clinics": 9,
+   "countiesWithoutClinicPct": 88,
+   "facilities": 11,
+   "women15to44": 614124,
+   "womenInCountiesWithoutClinicPct": 9,
+   "womenPerFacility": 55829
+  },
+  "NY": {
+   "clinics": 104,
+   "countiesWithoutClinicPct": 37,
+   "facilities": 262,
+   "women15to44": 3840217,
+   "womenInCountiesWithoutClinicPct": 6,
+   "womenPerFacility": 14657
+  },
+  "OH": {
+   "clinics": 10,
+   "countiesWithoutClinicPct": 93,
+   "facilities": 15,
+   "women15to44": 2214141,
+   "womenInCountiesWithoutClinicPct": 55,
+   "womenPerFacility": 147609
+  },
+  "OK": {
+   "clinics": 5,
+   "countiesWithoutClinicPct": 96,
+   "facilities": 7,
+   "women15to44": 778505,
+   "womenInCountiesWithoutClinicPct": 53,
+   "womenPerFacility": 111215
+  },
+  "OR": {
+   "clinics": 17,
+   "countiesWithoutClinicPct": 75,
+   "facilities": 29,
+   "women15to44": 836082,
+   "womenInCountiesWithoutClinicPct": 22,
+   "womenPerFacility": 28830
+  },
+  "PA": {
+   "clinics": 17,
+   "countiesWithoutClinicPct": 82,
+   "facilities": 36,
+   "women15to44": 2377551,
+   "womenInCountiesWithoutClinicPct": 38,
+   "womenPerFacility": 66043
+  },
+  "RI": {
+   "clinics": 1,
+   "countiesWithoutClinicPct": 80,
+   "facilities": 4,
+   "women15to44": 207857,
+   "womenInCountiesWithoutClinicPct": 36,
+   "womenPerFacility": 51964
+  },
+  "SC": {
+   "clinics": 3,
+   "countiesWithoutClinicPct": 93,
+   "facilities": 6,
+   "women15to44": 994118,
+   "womenInCountiesWithoutClinicPct": 71,
+   "womenPerFacility": 165686
+  },
+  "SD": {
+   "clinics": 1,
+   "countiesWithoutClinicPct": 98,
+   "facilities": 2,
+   "women15to44": 165854,
+   "womenInCountiesWithoutClinicPct": 76,
+   "womenPerFacility": 82927
+  },
+  "TN": {
+   "clinics": 7,
+   "countiesWithoutClinicPct": 95,
+   "facilities": 11,
+   "women15to44": 1341026,
+   "womenInCountiesWithoutClinicPct": 61,
+   "womenPerFacility": 121911
+  },
+  "TX": {
+   "clinics": 24,
+   "countiesWithoutClinicPct": 96,
+   "facilities": 37,
+   "women15to44": 6089109,
+   "womenInCountiesWithoutClinicPct": 44,
+   "womenPerFacility": 164571
+  },
+  "UT": {
+   "clinics": 2,
+   "countiesWithoutClinicPct": 97,
+   "facilities": 8,
+   "women15to44": 715556,
+   "womenInCountiesWithoutClinicPct": 64,
+   "womenPerFacility": 89444
+  },
+  "VA": {
+   "clinics": 17,
+   "countiesWithoutClinicPct": 92,
+   "facilities": 31,
+   "women15to44": 1694928,
+   "womenInCountiesWithoutClinicPct": 79,
+   "womenPerFacility": 54675
+  },
+  "VT": {
+   "clinics": 6,
+   "countiesWithoutClinicPct": 64,
+   "facilities": 10,
+   "women15to44": 115789,
+   "womenInCountiesWithoutClinicPct": 38,
+   "womenPerFacility": 11579
+  },
+  "WA": {
+   "clinics": 37,
+   "countiesWithoutClinicPct": 56,
+   "facilities": 49,
+   "women15to44": 1543966,
+   "womenInCountiesWithoutClinicPct": 9,
+   "womenPerFacility": 31510
+  },
+  "WI": {
+   "clinics": 4,
+   "countiesWithoutClinicPct": 96,
+   "facilities": 8,
+   "women15to44": 1090789,
+   "womenInCountiesWithoutClinicPct": 68,
+   "womenPerFacility": 136349
+  },
+  "WV": {
+   "clinics": 1,
+   "countiesWithoutClinicPct": 98,
+   "facilities": 6,
+   "women15to44": 312281,
+   "womenInCountiesWithoutClinicPct": 90,
+   "womenPerFacility": 52047
+  },
+  "WY": {
+   "clinics": 2,
+   "countiesWithoutClinicPct": 96,
+   "facilities": 2,
+   "women15to44": 109375,
+   "womenInCountiesWithoutClinicPct": 96,
+   "womenPerFacility": 54688
+  }
+ },
+ "year": 2020
+}

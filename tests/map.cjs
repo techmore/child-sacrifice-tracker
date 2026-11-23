@@ -57,6 +57,10 @@ for (const width of [1280, 390]) {
       }
       await page.goto(origin + "/?state=PA&basis=occurrence&year=2024#county-panel");
       await page.getByRole("button", { name: "Bucks, 2024: 1,014" }).waitFor();
+      await page.locator("#state-total").getByText(/36 facilities provided abortion care in 2020/).waitFor();
+      await page.locator("#county-coverage-section summary").click();
+      assert.equal(await page.locator("#county-coverage thead th").count(), 5);
+      assert.match(await page.locator("#county-coverage").innerText(), /Facility counts and the share of counties without a clinic come from Guttmacher's 2020 provider census/);
       assert.equal(await page.locator("#county-table tbody tr").count(), 67);
       assert.match(await page.locator("#county-concentration").innerText(), /Half of the total came from 2 counties/);
       assert.match(await page.locator("#county-concentration-list li").first().innerText(), /Philadelphia\s+12,466 · 38%/);

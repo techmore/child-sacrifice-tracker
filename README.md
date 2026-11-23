@@ -29,7 +29,14 @@ Minnesota's residence series covers all 87 counties for 2018–2024 and preserve
 
 Indiana has published residence counts for all 92 counties for 1998–2013. Virginia has published county and independent-city residence counts for 1995–2020. Former independent cities remain in the historical tables. Wisconsin has published residence counts for all 72 counties for 1994–2023. These series cite each year's report and preserve suppression where applicable. States without imported county reports show county boundaries and the sourced statewide estimate.
 - **Geographic detail:** Counts are reported where the procedure occurred or where the patient lived, whichever basis the source publishes, and both are labeled. The county is the smallest unit any of these agencies publish; no public dataset gives counts per municipality, township or facility. Pennsylvania's township, borough and city boundaries are drawn for navigation only, and its published figures remain county totals. Each county panel also states how concentrated the selected year is: how many counties supply half and four-fifths of the reported total. In Pennsylvania's 2024 procedure figures, half the total came from 2 counties and four-fifths from 6. The panel also lists the five counties with the largest reported counts and their share of the total.
+- **Facility access:** Guttmacher's 2020 provider census counts 1,603 facilities that provided abortion care, 807 of them clinics, and reports the share of counties and of women aged 15–44 in counties with no clinic. The tracker divides each state's women aged 15–44 by its facility count. These are counts only; no facility names, addresses or staff are recorded.
 - **Economic context:** World Bank GDP per capita, 2023.
+
+### Reporting patchwork
+
+Whether a state publishes a county breakdown, and on which basis, varies. The U.S. county data coverage table shows for every state and D.C. the years the tracker holds, whether they are by patient residence or procedure location, and a link to the report behind each series. States that publish neither show county boundaries and the statewide estimate only.
+
+The legal authority behind those reports also differs by state: statutes and regulations set what facilities must report and since when, and some states release only statewide totals. The tracker cites the published report for each series but does not assert a statutory citation per state.
 
 A fresh checkout includes the static site and the snapshots used for the offline SQLite build. To rebuild the snapshots from original reports, first restore the full reference archive and install `openpyxl` and `pdftotext`. Then run these commands offline.
 
@@ -38,6 +45,7 @@ python3 scripts/fetch_references.py --verify
 python3 scripts/build_data.py
 python3 scripts/build_us_history.py
 python3 scripts/build_counties.py
+python3 scripts/build_facilities.py
 python3 scripts/fetch_references.py --index-only
 ```
 

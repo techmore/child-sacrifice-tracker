@@ -129,10 +129,9 @@ footer{max-width:1120px;margin:auto;padding:24px 16px 48px;font-size:13px;color:
 
 #county-coverage .coverage-summary{margin-block:0 10px}
 #county-coverage .table-scroll{max-height:min(540px,65vh)}
-#county-coverage table{min-width:34rem;font-size:14px;line-height:1.4}
+#county-coverage table{min-width:56rem;font-size:14px;line-height:1.4}
 #county-coverage th,#county-coverage td{padding:9px 12px;text-align:left;vertical-align:top;white-space:normal}
-#county-coverage th:first-child{width:22%}
-#county-coverage th:not(:first-child){width:39%}
+#county-coverage th:first-child{width:13%}
 #county-coverage tbody th{position:static;background:transparent}
 #county-coverage .coverage-years{display:block;font-weight:700;font-variant-numeric:tabular-nums}
 #county-coverage .coverage-scope{display:block;margin-top:3px}

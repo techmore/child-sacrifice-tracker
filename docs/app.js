@@ -37,6 +37,7 @@ Promise.all([
   const cite = (id, label) => sourceLink(sources.get(id), label);
   const newUS = history.recent.rows.at(-1);
   let counties = {}, countyStatus = "loading", pendingStateOptions;
+  let facilities = null;
   let countyYear, countyMode, countyTransform, countyRows = new Map(), activeCounty, countyGeometry;
   const byId = new Map(data.map(d => [d.id, d]));
   let metric = Object.hasOwn(METRICS, params.get("metric")) ? params.get("metric") : "abortions";
@@ -171,11 +172,13 @@ Promise.all([
     const countyView = view === "state" && !!counties[activeState.id];
     const stateTotal = document.getElementById("state-total");
     const recent = history.recent.states?.[activeState?.abbr]?.at(-1);
+    const facility = facilities?.states?.[activeState?.abbr];
     stateTotal.hidden = view !== "state";
     stateTotal.innerHTML = activeState
       ? `<strong>${activeState.name} <span>${fmt(activeState.abortions)}</span></strong>
         <span>Estimated abortions in ${activeState.year} by state of residence · <a href="#osf-us-pregnancy-csv">Source</a></span>
         ${recent ? `<span><b>${fmt(recent.abortions)}</b> clinician-provided in ${recent.year} by state of procedure or pill receipt · <a href="#guttmacher-full-year-2025-appendix">Source</a></span>` : ""}
+        ${facility ? `<span><b>${fmt(facility.facilities)}</b> facilities provided abortion care in ${facilities.year}, ${fmt(facility.clinics)} of them ${facility.clinics === 1 ? "a clinic" : "clinics"}. ${facility.countiesWithoutClinicPct}% of counties and ${facility.womenInCountiesWithoutClinicPct}% of women aged 15–44 were in a county with no clinic, or about ${fmt(facility.womenPerFacility)} women aged 15–44 per facility · <a href="#guttmacher-apc-2020">Source</a></span>` : ""}
         ${countyStatus === "ready" && !countyView ? '<span>County boundaries only · <a href="#county-coverage-section">Check data coverage</a></span>' : ""}`
       : "";
     stateTotal.querySelector('a[href="#county-coverage-section"]')?.addEventListener("click", () => {
@@ -201,7 +204,8 @@ Promise.all([
       <dt>Rate per 1,000 women aged 15 to 44, ${usLatest.year}</dt><dd>${usLatest.rate}</dd>
       <dt>Estimated, 1973 to ${usLatest.year}</dt><dd>${short(usTotal)}</dd>
       <dt>Clinician-provided estimate, ${newUS.year}</dt><dd>${fmt(newUS.abortions)}</dd></dl>
-      <p class="small">The map shows 2020 estimates by state of residence. Choose a state for its history and available county counts. The <a href="#us-history">U.S. history chart</a> includes early CDC reports and newer Guttmacher estimates.</p>`;
+      <p class="small">The map shows 2020 estimates by state of residence. Choose a state for its history and available county counts. The <a href="#us-history">U.S. history chart</a> includes early CDC reports and newer Guttmacher estimates.</p>
+      ${facilities ? `<p class="small">${facilities.year} provider census: <b>${fmt(facilities.national.facilities)}</b> facilities provided abortion care, ${fmt(facilities.national.clinics)} of them clinics. ${facilities.national.countiesWithoutClinicPct}% of counties and ${facilities.national.womenInCountiesWithoutClinicPct}% of women aged 15–44 were in a county with no clinic. ${cite("guttmacher-apc-2020", "Source")}.</p>` : ""}`;
   }
   function enterUS() {
     view = "us"; activeState = null; selected = byId.get(840);
@@ -773,10 +777,14 @@ Promise.all([
     crumbs();
   }
   usChart(us, history);
-  d3.json("data/counties.json?v=indiana-history").then(data => {
+  Promise.all([
+    d3.json("data/facilities.json?v=indiana-history").catch(() => null),
+    d3.json("data/counties.json?v=indiana-history"),
+  ]).then(([facilityData, data]) => {
+    facilities = facilityData;
     counties = data;
     countyStatus = "ready";
-    renderCountyCoverage(stateData, counties);
+    renderCountyCoverage(stateData, counties, facilities);
     if (view === "state") {
       selectState(activeState, pendingStateOptions);
       if (location.hash === "#county-panel") document.getElementById("county-panel").scrollIntoView();
