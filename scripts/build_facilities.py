@@ -23,6 +23,13 @@ NATIONAL = {
     "clinics": 807,
     "countiesWithoutClinicPct": 89,
     "womenInCountiesWithoutClinicPct": 38,
+    "caseload": [
+        {"label": "1–29", "facilities": 636, "abortions": 5610},
+        {"label": "30–399", "facilities": 432, "abortions": 67220},
+        {"label": "400–999", "facilities": 241, "abortions": 163600},
+        {"label": "1,000–4,999", "facilities": 275, "abortions": 555650},
+        {"label": "5,000 or more", "facilities": 19, "abortions": 138080},
+    ],
 }
 
 

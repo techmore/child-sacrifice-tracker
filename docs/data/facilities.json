@@ -1,5 +1,32 @@
 {
  "national": {
+  "caseload": [
+   {
+    "abortions": 5610,
+    "facilities": 636,
+    "label": "1\u201329"
+   },
+   {
+    "abortions": 67220,
+    "facilities": 432,
+    "label": "30\u2013399"
+   },
+   {
+    "abortions": 163600,
+    "facilities": 241,
+    "label": "400\u2013999"
+   },
+   {
+    "abortions": 555650,
+    "facilities": 275,
+    "label": "1,000\u20134,999"
+   },
+   {
+    "abortions": 138080,
+    "facilities": 19,
+    "label": "5,000 or more"
+   }
+  ],
   "clinics": 807,
   "countiesWithoutClinicPct": 89,
   "facilities": 1603,

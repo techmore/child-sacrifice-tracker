@@ -17,6 +17,11 @@ class FacilitiesCensusTest(unittest.TestCase):
         self.assertEqual(sum(entry["facilities"] for entry in states.values()), 1603)
         self.assertEqual(sum(entry["clinics"] for entry in states.values()), 807)
 
+    def test_caseload_adds_up_to_the_national_total(self):
+        caseload = self.data["national"]["caseload"]
+        self.assertEqual(sum(row["facilities"] for row in caseload), 1603)
+        self.assertEqual(sum(row["abortions"] for row in caseload), 930160)
+
     def test_each_entry_has_only_aggregate_fields(self):
         allowed = {
             "facilities", "clinics", "countiesWithoutClinicPct",

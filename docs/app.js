@@ -200,12 +200,20 @@ Promise.all([
     c.querySelectorAll("button[data-go]").forEach(b => b.onclick = () => b.dataset.go === "world" ? leaveUS() : enterUS());
   }
   function usPanel() {
+    const census = facilities?.national;
+    const caseload = census ? (() => {
+      const total = d3.sum(census.caseload, row => row.abortions);
+      const top = census.caseload.at(-1);
+      const above = census.caseload.slice(-2);
+      const share = rows => Math.round(d3.sum(rows, row => row.abortions) / total * 100);
+      return `${top.facilities} facilities handled ${top.label.toLowerCase()} abortions each in ${facilities.year}, ${share([top])}% of the total; the ${d3.sum(above, row => row.facilities)} handling 1,000 or more accounted for ${share(above)}%. Another ${census.caseload[0].facilities} handled fewer than 30 each.`;
+    })() : "";
     document.getElementById("panel").innerHTML = `<h3>United States</h3><dl><dt>Estimated, ${usLatest.year}</dt><dd>${fmt(usLatest.abortions)}</dd>
       <dt>Rate per 1,000 women aged 15 to 44, ${usLatest.year}</dt><dd>${usLatest.rate}</dd>
       <dt>Estimated, 1973 to ${usLatest.year}</dt><dd>${short(usTotal)}</dd>
       <dt>Clinician-provided estimate, ${newUS.year}</dt><dd>${fmt(newUS.abortions)}</dd></dl>
       <p class="small">The map shows 2020 estimates by state of residence. Choose a state for its history and available county counts. The <a href="#us-history">U.S. history chart</a> includes early CDC reports and newer Guttmacher estimates.</p>
-      ${facilities ? `<p class="small">${facilities.year} provider census: <b>${fmt(facilities.national.facilities)}</b> facilities provided abortion care, ${fmt(facilities.national.clinics)} of them clinics. ${facilities.national.countiesWithoutClinicPct}% of counties and ${facilities.national.womenInCountiesWithoutClinicPct}% of women aged 15–44 were in a county with no clinic. ${cite("guttmacher-apc-2020", "Source")}.</p>` : ""}`;
+      ${census ? `<p class="small">${facilities.year} provider census: <b>${fmt(census.facilities)}</b> facilities provided abortion care, ${fmt(census.clinics)} of them clinics. ${census.countiesWithoutClinicPct}% of counties and ${census.womenInCountiesWithoutClinicPct}% of women aged 15–44 were in a county with no clinic. ${caseload} ${cite("guttmacher-apc-2020", "Source")}.</p>` : ""}`;
   }
   function enterUS() {
     view = "us"; activeState = null; selected = byId.get(840);
@@ -785,6 +793,7 @@ Promise.all([
     counties = data;
     countyStatus = "ready";
     renderCountyCoverage(stateData, counties, facilities);
+    if (view === "us") usPanel();
     if (view === "state") {
       selectState(activeState, pendingStateOptions);
       if (location.hash === "#county-panel") document.getElementById("county-panel").scrollIntoView();
