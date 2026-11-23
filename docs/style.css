@@ -136,3 +136,9 @@ footer{max-width:1120px;margin:auto;padding:24px 16px 48px;font-size:13px;color:
 #county-coverage .coverage-years{display:block;font-weight:700;font-variant-numeric:tabular-nums}
 #county-coverage .coverage-scope{display:block;margin-top:3px}
 #county-coverage .coverage-scope,#county-coverage .coverage-missing{color:var(--ink2)}
+
+#symbols{align-self:center;margin-left:8px}
+#symbols[aria-pressed="true"]{background:var(--sel);color:var(--bg);border-color:var(--sel)}
+.value-symbol{fill:var(--sel);fill-opacity:.22;stroke:var(--sel);stroke-width:1.5;pointer-events:none}
+.value-symbol.sel{fill-opacity:.45;stroke-width:2.5}
+@media (max-width:700px){#symbols{margin-left:0;margin-top:6px}}

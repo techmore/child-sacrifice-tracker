@@ -134,8 +134,16 @@ Promise.all([
     .on("click", (e, f) => selectState(stateById.get(f.id)));
   const stateShapeById = new Map(stateShapes.nodes().map(shape => [shape.__data__.id, shape]));
   const SMALL = new Set(["CT", "DC", "DE", "MA", "MD", "NH", "NJ", "RI", "VT", "HI"]);
-  const stateLabels = usG.append("g").selectAll("text").data(stateFeatures.filter(f => !SMALL.has(stateById.get(f.id).abbr))).join("text")
+  const labelG = usG.append("g");
+  const stateLabels = labelG.selectAll("text").data(stateFeatures.filter(f => !SMALL.has(stateById.get(f.id).abbr))).join("text")
     .attr("class", "state-label").attr("x", f => usPath.centroid(f)[0]).attr("y", f => usPath.centroid(f)[1] + 3);
+  const symbolG = usG.insert("g", () => labelG.node()).attr("class", "value-symbols").attr("aria-hidden", "true");
+  let symbolMode = false;
+  document.getElementById("symbols").addEventListener("click", () => {
+    symbolMode = !symbolMode;
+    document.getElementById("symbols").setAttribute("aria-pressed", String(symbolMode));
+    paint();
+  });
 
   function setBanner(place, annual, annualNote, total, totalNote) {
     document.getElementById("banner").innerHTML = `<div><b>${place}</b><span>Selected area</span></div><div><b>${annual}</b><span>${annualNote}</span></div><div><b>${total}</b><span>${totalNote}</span></div>`;
@@ -669,6 +677,19 @@ Promise.all([
       .classed("context", f => view === "state" && f.id !== activeState.id);
     stateShapes.filter(".sel").raise();
     stateLabels.text(f => `${stateById.get(f.id).abbr} ${METRICS[metric].show(stateById.get(f.id)[metric])}`);
+    const symbolsOn = symbolMode && view === "us";
+    document.getElementById("symbols").hidden = view !== "us";
+    stateLabels.style("display", symbolsOn ? "none" : null);
+    symbolG.style("display", symbolsOn ? null : "none");
+    if (symbolsOn) {
+      const most = d3.max(stateFeatures, f => stateById.get(f.id)[metric]) || 1;
+      const radius = d3.scaleSqrt([0, most], [3, 22]);
+      symbolG.selectAll("circle").data(stateFeatures, f => f.id).join("circle")
+        .attr("cx", f => usPath.centroid(f)[0]).attr("cy", f => usPath.centroid(f)[1])
+        .attr("r", f => radius(stateById.get(f.id)[metric]))
+        .attr("class", "value-symbol")
+        .classed("sel", f => stateById.get(f.id) === activeState);
+    }
     labelValues.text(l => METRICS[metric].show(l.d[metric]));
     const countyView = view === "state" && !!counties[activeState.id];
     countyOutlines.style("display", view === "state" && !countyView ? null : "none");

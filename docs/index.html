@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Three in Ten</title>
 <meta name="description" content="A sourced philosophical inquiry into abortion, sacrifice, family and resilience, with country-level data.">
-<link rel="stylesheet" href="style.css?v=facilities-census">
+<link rel="stylesheet" href="style.css?v=size-symbols">
 </head>
 <body>
 <section id="map-section" class="wide">
@@ -16,6 +16,7 @@
       <button data-metric="rate" aria-pressed="false">Rate per 1,000 women</button>
       <button data-metric="shareOfBirthsPlusAbortions" aria-pressed="false">Share of births + abortions</button>
     </div>
+    <button id="symbols" type="button" aria-pressed="false" hidden>Size by count</button>
   </div>
   <div id="banner" aria-live="polite"></div>
   <nav id="crumbs" aria-label="Map level"></nav>
@@ -207,6 +208,6 @@
 <script src="vendor/d3.min.js"></script>
 <script src="vendor/topojson-client.min.js"></script>
 <script src="coverage.js?v=facilities-census"></script>
-<script src="app.js?v=facilities-census"></script>
+<script src="app.js?v=size-symbols"></script>
 </body>
 </html>

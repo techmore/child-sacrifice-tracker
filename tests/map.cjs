@@ -34,6 +34,9 @@ for (const width of [1280, 390]) {
     await checkMap({ width, height: 850 }, async page => {
       await page.goto(origin);
       await page.locator("#open-us").click();
+      await page.locator("#symbols").click();
+      assert.equal(await page.locator(".value-symbol").count(), 51);
+      assert.equal(await page.locator("#symbols").getAttribute("aria-pressed"), "true");
       const california = page.locator(".state").filter({ visible: true });
       const index = await california.evaluateAll(nodes => nodes.findIndex(node => node.__data__.id === "06"));
       await california.nth(index).click();
